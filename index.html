@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh & Flour | Online Grocery & Bakery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fffaf0;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: #315c3b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#top {
+    font-size: 35px;
+    letter-spacing: 3px;
+}
+
+#top1 {
+    color: #f6d88a;
+    font-size: 16px;
+    letter-spacing: 4px;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    background: #f5e8ca;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#navcontent {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+#navcontent a {
+    text-decoration: none;
+    color: #315c3b;
+    font-weight: 600;
+}
+
+#navcontent a:hover {
+    color: #b16b34;
+}
+
+/* HERO */
+#container1 {
+    min-height: 550px;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+#row1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: bold;
+}
+
+#container1 p {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.btn {
+    background: #e4a84e;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #f5d58d;
+    transform: scale(1.05);
+}
+
+#container3 {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* HEADINGS */
+.section-title {
+    text-align: center;
+    color: #315c3b;
+    font-size: 32px;
+    margin: 55px 0 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #777;
+    margin: 0 20px 35px;
+}
+
+/* PRODUCTS */
+#container4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+    padding: 20px 7%;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.1);
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.product h3 {
+    color: #315c3b;
+    margin: 15px 0 5px;
+}
+
+.product p {
+    color: #777;
+    font-size: 14px;
+    padding: 0 15px;
+}
+
+.price {
+    color: #b16b34;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+/* ABOUT */
+#about {
+    background: #eaf0df;
+    padding: 65px 10%;
+    text-align: center;
+    margin-top: 50px;
+}
+
+#about h2 {
+    color: #315c3b;
+    margin-bottom: 20px;
+}
+
+#about p {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+/* SPECIAL OFFER */
+#special {
+    background: #315c3b;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+#special h2 {
+    color: #f6d88a;
+    font-size: 32px;
+}
+
+#special p {
+    margin: 15px 0 25px;
+}
+
+/* CART */
+#cart {
+    background: white;
+    padding: 45px 7%;
+    margin-top: 40px;
+}
+
+#cart h2 {
+    text-align: center;
+    color: #315c3b;
+    margin-bottom: 25px;
+}
+
+#cart-items {
+    max-width: 700px;
+    margin: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.cart-total {
+    text-align: center;
+    font-size: 22px;
+    color: #315c3b;
+    font-weight: bold;
+    margin: 25px;
+}
+
+/* CONTACT */
+#contact {
+    text-align: center;
+    padding: 55px 20px;
+    background: #f5e8ca;
+}
+
+#contact h2 {
+    color: #315c3b;
+    margin-bottom: 15px;
+}
+
+#contact p {
+    margin: 8px;
+}
+
+/* FOOTER */
+footer {
+    background: #203d28;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* MOBILE */
+@media(max-width:700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #navcontent {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #navcontent a {
+        font-size: 12px;
+    }
+
+    #container1 {
+        min-height: 450px;
+    }
+
+    #container3 {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="top">FRESH & FLOUR</h1>
+    <h2 id="top1">FRESH PRODUCE • FRESHLY BAKED</h2>
+</header>
+
+<nav>
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=200" alt="Fresh produce">
+
+    <ul id="navcontent">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#produce">Produce</a></li>
+        <li><a href="#bakery">Bakery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#cart">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+    <div id="container1">
+        <div id="row1">Freshness Delivered to Your Door!</div>
+
+        <p>Farm-fresh fruits, vegetables, and delicious bakery favorites.</p>
+
+        <a href="#produce">
+            <button class="btn">SHOP NOW</button>
+        </a>
+
+        <div id="container3">
+            <a href="#produce"><button class="btn">FRESH PRODUCE</button></a>
+            <a href="#bakery"><button class="btn">FRESH BAKERY</button></a>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCE -->
+<h2 class="section-title" id="produce">Fresh From the Farm</h2>
+<p class="section-subtitle">Fresh, delicious, and carefully selected produce.</p>
+
+<div id="container4">
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600" alt="Apples">
+        <h3>Fresh Apples</h3>
+        <p>Crisp, sweet, and delicious apples.</p>
+        <div class="price">$3.99 / bag</div>
+        <button class="btn" onclick="addToCart('Fresh Apples',3.99)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=600" alt="Oranges">
+        <h3>Fresh Oranges</h3>
+        <p>Juicy oranges packed with flavor.</p>
+        <div class="price">$4.49 / bag</div>
+        <button class="btn" onclick="addToCart('Fresh Oranges',4.49)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600" alt="Greens">
+        <h3>Mixed Greens</h3>
+        <p>Fresh leafy greens for healthy meals.</p>
+        <div class="price">$3.49 / pack</div>
+        <button class="btn" onclick="addToCart('Mixed Greens',3.49)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600" alt="Potatoes">
+        <h3>Fresh Potatoes</h3>
+        <p>Perfect for roasting, baking, and cooking.</p>
+        <div class="price">$4.99 / bag</div>
+        <button class="btn" onclick="addToCart('Fresh Potatoes',4.99)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600" alt="Tomatoes">
+        <h3>Fresh Tomatoes</h3>
+        <p>Ripe and flavorful farm-fresh tomatoes.</p>
+        <div class="price">$3.29 / pack</div>
+        <button class="btn" onclick="addToCart('Fresh Tomatoes',3.29)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1528825871115-3581a5387919?w=600" alt="Bananas">
+        <h3>Fresh Bananas</h3>
+        <p>Sweet bananas, perfect for breakfast.</p>
+        <div class="price">$2.99 / bunch</div>
+        <button class="btn" onclick="addToCart('Fresh Bananas',2.99)">ADD TO CART</button>
+    </div>
+
+</div>
+
+<!-- BAKERY -->
+<h2 class="section-title" id="bakery">Fresh From Our Bakery</h2>
+<p class="section-subtitle">Warm, delicious, and freshly baked favorites.</p>
+
+<div id="container4">
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Sourdough">
+        <h3>Sourdough Bread</h3>
+        <p>Artisan sourdough with a crispy crust.</p>
+        <div class="price">$6.99 / loaf</div>
+        <button class="btn" onclick="addToCart('Sourdough Bread',6.99)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600" alt="Baguette">
+        <h3>French Baguette</h3>
+        <p>Golden crust with a soft, fluffy center.</p>
+        <div class="price">$4.49 / loaf</div>
+        <button class="btn" onclick="addToCart('French Baguette',4.49)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600" alt="Croissants">
+        <h3>Butter Croissants</h3>
+        <p>Flaky, buttery, and freshly baked.</p>
+        <div class="price">$5.99 / pack</div>
+        <button class="btn" onclick="addToCart('Butter Croissants',5.99)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1608198093002-ad4e0054845e?w=600" alt="Whole wheat bread">
+        <h3>Whole Wheat Bread</h3>
+        <p>Soft and wholesome everyday bread.</p>
+        <div class="price">$5.49 / loaf</div>
+        <button class="btn" onclick="addToCart('Whole Wheat Bread',5.49)">ADD TO CART</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600" alt="Muffins">
+        <h3>Bakery Muffins</h3>
+        <p>Delicious muffins for breakfast or a snack.</p>
+        <div class="price">$6.49 / pack</div>
+        <button class="btn" onclick="addToCart('Bakery Muffins',6.49)">ADD TO CART</button>
+    </div>
+
+</div>
+
+<!-- SPECIAL OFFER -->
+<section id="special">
+    <h2>Fresh Deals of the Week!</h2>
+    <p>Get 10% OFF your order when you shop fresh produce and bakery items.</p>
+    <button class="btn" onclick="applyDiscount()">CLAIM 10% OFF</button>
+    <p id="discount-message"></p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Fresh & Flour</h2>
+    <p>
+        At Fresh & Flour, we believe everyone deserves access to fresh,
+        delicious, and high-quality food. Our mission is to make grocery
+        shopping easier by bringing farm-fresh fruits, vegetables, and
+        freshly baked bread directly to your door.
+
+        Whether you're preparing a healthy meal for your family or looking
+        for the perfect loaf of bread, we've got you covered.
+
+        Fresh ingredients, quality products, and convenient delivery
+        are at the heart of everything we do.
+    </p>
+</section>
+
+<!-- CART -->
+<section id="cart">
+    <h2>Your Shopping Cart 🛒</h2>
+
+    <div id="cart-items">
+        <p style="text-align:center;">Your cart is currently empty.</p>
+    </div>
+
+    <div class="cart-total">
+        Total: $<span id="total">0.00</span>
+    </div>
+
+    <div style="text-align:center;">
+        <button class="btn" onclick="checkout()">CHECKOUT</button>
+        <button class="btn" onclick="clearCart()">CLEAR CART</button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions? We'd love to hear from you!</p>
+    <p>📧 Email: hello@freshandflour.example</p>
+    <p>📞 Phone: (555) 123-4567</p>
+    <p>🚚 Fresh deliveries made easy!</p>
+</section>
+
+<footer>
+    <p>Copyright © 2026 Fresh & Flour.</p>
+    <p>Fresh Produce • Freshly Baked • Delivered With Care</p>
+</footer>
+
+<script>
+
+let cart = [];
+let discountApplied = false;
+
+function addToCart(name, price) {
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+    alert(name + " added to your cart!");
+}
+
+function updateCart() {
+
+    let cartItems = document.getElementById("cart-items");
+    let total = 0;
+    let count = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p style="text-align:center;">Your cart is currently empty.</p>';
+    }
+
+    cart.forEach((item, index) => {
+
+        let itemTotal = item.price * item.quantity;
+
+        total += itemTotal;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    $${item.price.toFixed(2)} each
+                </div>
+
+                <div>
+                    <button onclick="changeQuantity(${index},-1)">−</button>
+                    ${item.quantity}
+                    <button onclick="changeQuantity(${index},1)">+</button>
+                    <strong>$${itemTotal.toFixed(2)}</strong>
+                </div>
+            </div>
+        `;
+    });
+
+    if (discountApplied) {
+        total *= 0.90;
+    }
+
+    document.getElementById("total").innerText = total.toFixed(2);
+    document.getElementById("cart-count").innerText = count;
+}
+
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+
+function clearCart() {
+
+    cart = [];
+    discountApplied = false;
+
+    document.getElementById("discount-message").innerText = "";
+
+    updateCart();
+}
+
+function applyDiscount() {
+
+    if (cart.length === 0) {
+        alert("Add products to your cart first!");
+        return;
+    }
+
+    if (discountApplied) {
+        alert("Your discount is already applied!");
+        return;
+    }
+
+    discountApplied = true;
+
+    document.getElementById("discount-message").innerText =
+        "Congratulations! Your 10% discount has been applied.";
+
+    updateCart();
+}
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert(
+        "Thank you for shopping at Fresh & Flour! " +
+        "Your total is $" +
+        document.getElementById("total").innerText +
+        ". This is a demo checkout. No payment has been processed."
+    );
+}
+
+</script>
+
+</body>
+</html>
